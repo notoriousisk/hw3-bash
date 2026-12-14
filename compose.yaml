@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: bookstore
+    restart: always
+  app:
+    image: jmix/jmix-bookstore
+    environment:
+      MAIN_DATASOURCE_URL: jdbc:postgresql://db/bookstore
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+    restart: always
